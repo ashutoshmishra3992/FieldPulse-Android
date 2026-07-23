@@ -16,7 +16,6 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    // 🌐 Replace with your live GCP instance external IP
     private const val BASE_URL = "http://34.69.238.61:8080/"
 
     @Provides
