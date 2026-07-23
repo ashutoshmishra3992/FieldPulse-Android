@@ -27,3 +27,4 @@ dependencyResolutionManagement {
 rootProject.name = "FieldPulse-Android"
 include(":app")
 include(":core:network")
+include(":core:database")

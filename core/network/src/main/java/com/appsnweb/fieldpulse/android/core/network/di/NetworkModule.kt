@@ -1,5 +1,7 @@
 package com.appsnweb.fieldpulse.android.core.network.di
 
+import com.appsnweb.fieldpulse.android.core.network.api.AuthApiService
+import com.appsnweb.fieldpulse.android.core.network.api.TaskApiService
 import com.appsnweb.fieldpulse.android.core.network.interceptor.AuthInterceptor
 import dagger.Module
 import dagger.Provides
@@ -41,5 +43,17 @@ object NetworkModule {
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAuthApiService(retrofit: Retrofit): AuthApiService {
+        return retrofit.create(AuthApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTaskApiService(retrofit: Retrofit): TaskApiService {
+        return retrofit.create(TaskApiService::class.java)
     }
 }
