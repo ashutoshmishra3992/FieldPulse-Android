@@ -8,16 +8,15 @@ import com.appsnweb.fieldpulse.android.core.database.entity.OfflineMutationEntit
 
 @Dao
 interface MutationDao {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMutation(mutation: OfflineMutationEntity)
 
     @Query("SELECT * FROM offline_mutations ORDER BY createdAtMillis ASC")
-    suspend fun getAllPendingMutations(): List<OfflineMutationEntity>
+    suspend fun getPendingMutations(): List<OfflineMutationEntity>
 
     @Query("DELETE FROM offline_mutations WHERE id IN (:mutationIds)")
-    suspend fun deleteMutationsByIds(mutationIds: List<Long>)
+    suspend fun deleteMutations(mutationIds: List<Long>)
 
     @Query("DELETE FROM offline_mutations")
-    suspend fun clearAllMutations()
+    suspend fun clearAll()
 }

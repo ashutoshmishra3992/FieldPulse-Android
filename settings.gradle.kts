@@ -28,5 +28,6 @@ rootProject.name = "FieldPulse-Android"
 include(":app")
 include(":core:network")
 include(":core:database")
-include(":core:model")
-include(":core:domain")
+include(":core:navigation")
+include(":core:ui")
+include(":feature:auth")

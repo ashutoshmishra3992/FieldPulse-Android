@@ -24,20 +24,13 @@ object DatabaseModule {
         return Room.databaseBuilder(
             context,
             FieldPulseDatabase::class.java,
-            "fieldpulse_offline.db"
-        ).fallbackToDestructiveMigration()
-            .build()
+            "fieldpulse_db"
+        ).fallbackToDestructiveMigration().build()
     }
 
     @Provides
-    @Singleton
-    fun provideTaskDao(database: FieldPulseDatabase): TaskDao {
-        return database.taskDao()
-    }
+    fun provideTaskDao(database: FieldPulseDatabase): TaskDao = database.taskDao()
 
     @Provides
-    @Singleton
-    fun provideMutationDao(database: FieldPulseDatabase): MutationDao {
-        return database.mutationDao()
-    }
+    fun provideMutationDao(database: FieldPulseDatabase): MutationDao = database.mutationDao()
 }
