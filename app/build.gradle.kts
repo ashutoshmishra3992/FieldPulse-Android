@@ -63,6 +63,7 @@ dependencies {
 
     // 🧩 Feature Modules
     implementation(project(":feature:auth"))
+    implementation(project(":feature:tasks"))
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

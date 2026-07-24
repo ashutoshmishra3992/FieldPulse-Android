@@ -29,6 +29,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    buildFeatures {
+        compose = true
+    }
 }
 
 dependencies {
@@ -43,7 +46,7 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
-    implementation(libs.hilt.compose.navigation)
+    implementation(libs.hilt.compose.lifecycle.viewmodel)
     ksp(libs.hilt.compiler)
 
     implementation(libs.retrofit.core)
